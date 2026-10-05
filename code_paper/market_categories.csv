@@ -1,0 +1,136 @@
+mktID,category_code,car_market,province,field_status,continuous_bazaar
+lon63_1157lat32_2064,6,0,Farah,active,0
+lon64_9554lat32_6721,1,0,Hilmand,active,0
+lon65_0457lat32_3879,6,0,Hilmand,less active,0
+lon64_3867lat31_7137,1,0,Hilmand,active,0
+lon64_2347lat31_532,3,0,Hilmand,active,0
+lon64_5537lat32_1786,3,0,Hilmand,active,0
+lon63_976lat30_6037,1,0,Hilmand,less active,0
+lon64_9918lat32_2028,3,0,Hilmand,active,0
+lon64_2259lat32_1869,6,0,Hilmand,less active,0
+lon65_7314lat36_6728,2,0,Jawzjan,active,0
+lon64_8492lat31_9068,8,0,Kandahar,active,0
+lon70_059lat34_2793,1,0,Nangarhar,active,0
+lon70_5151lat34_2458,1,0,Nangarhar,active,0
+lon66_1813lat35_914,6,0,Sar-e-Pul,active,0
+lon65_61lat32_3537,8,0,Kandahar,active,1
+lon65_8482lat32_1427,8,0,Kandahar,active,1
+lon65_9117lat32_2436,8,0,Kandahar,active,1
+lon69_2983lat35_0649,1,0,Kapisa,less active,1
+lon69_326lat35_0489,2,0,Kapisa,less active,1
+lon69_6034lat35_0159,1,0,Kapisa,less active,1
+lon69_6464lat34_8569,1,0,Kapisa,less active,1
+lon69_2503lat35_0813,1,0,Parwan,active,1
+lon68_4423lat33_3241,7,0,Ghazni,active,1
+lon68_8689lat34_397,7,0,Maydanwardag,active,1
+lon69_3307lat32_7698,3,0,Pakteka,less active,1
+lon69_1698lat32_9516,7,0,Pakteka,active,1
+lon63_4766lat35_2653,1,0,Badghes,active,0
+lon63_5039lat35_7269,1,0,Badghes,active,0
+lon63_4617lat35_1272,1,0,Badghes,active,0
+lon63_0471lat32_2149,6,0,Farah,less active,0
+lon63_1706lat32_1306,6,0,Farah,less active,0
+lon62_3863lat32_6494,6,0,Farah,less active,0
+lon62_4207lat32_6094,6,0,Farah,less active,0
+lon62_1885lat32_6017,6,0,Farah,active,0
+lon64_4521lat35_9932,2,0,Faryab,less active,0
+lon64_5802lat35_3502,2,0,Faryab,active,0
+lon65_0647lat36_8638,2,0,Faryab,less active,0
+lon64_9931lat32_7535,1,0,Hilmand,active,0
+lon63_9504lat30_5324,1,0,Hilmand,active,0
+lon64_1235lat30_7146,1,0,Hilmand,active,0
+lon64_1471lat30_8694,1,0,Hilmand,active,0
+lon64_1808lat30_9767,1,0,Hilmand,active,0
+lon64_367lat31_6957,1,0,Hilmand,active,0
+lon64_6464lat31_6402,1,0,Hilmand,active,0
+lon64_6935lat32_2169,3,0,Hilmand,active,0
+lon64_765lat32_346,3,0,Hilmand,active,0
+lon63_981lat31_6528,3,0,Hilmand,active,0
+lon64_0336lat31_44,6,0,Hilmand,active,0
+lon64_0634lat31_6205,2,0,Hilmand,active,0
+lon64_1333lat31_6373,3,0,Hilmand,active,0
+lon64_1442lat31_4782,3,0,Hilmand,active,0
+lon64_1865lat31_5625,3,0,Hilmand,active,0
+lon64_1942lat31_712,3,0,Hilmand,active,0
+lon64_2446lat31_737,3,0,Hilmand,active,0
+lon64_24lat31_6457,3,0,Hilmand,active,0
+lon64_3079lat31_6772,3,0,Hilmand,active,0
+lon64_3483lat31_7375,3,0,Hilmand,active,0
+lon64_386lat32_0246,1,0,Hilmand,active,0
+lon64_4297lat31_7389,1,0,Hilmand,active,0
+lon64_4587lat31_8729,1,0,Hilmand,active,0
+lon64_6979lat31_7365,1,0,Hilmand,active,0
+lon64_7616lat31_9764,1,0,Hilmand,active,0
+lon64_2785lat31_3188,1,0,Hilmand,active,0
+lon64_222lat32_4549,3,0,Hilmand,active,0
+lon64_2512lat32_5624,3,0,Hilmand,active,0
+lon64_2653lat32_5022,3,0,Hilmand,active,0
+lon64_3673lat32_493,3,0,Hilmand,active,0
+lon64_6133lat32_235,3,0,Hilmand,active,0
+lon63_4393lat30_529,1,0,Hilmand,active,0
+lon63_5332lat30_5579,1,0,Hilmand,active,0
+lon63_7853lat30_5492,1,0,Hilmand,active,0
+lon64_8401lat32_074,3,0,Hilmand,active,0
+lon63_987lat32_3149,6,0,Hilmand,less active,0
+lon62_1468lat34_2151,2,0,Hirat,active,0
+lon62_2258lat34_259,4,0,Hirat,active,0
+lon62_3216lat34_2281,2,0,Hirat,active,0
+lon62_3291lat34_2789,2,0,Hirat,active,0
+lon62_9827lat34_2439,4,0,Hirat,active,0
+lon62_5018lat34_2416,4,0,Hirat,active,0
+lon62_6927lat34_2241,2,0,Hirat,active,0
+lon61_9514lat33_3139,2,0,Hirat,active,0
+lon62_1746lat33_1658,2,0,Hirat,active,0
+lon62_2397lat33_3709,2,0,Hirat,active,0
+lon62_2702lat33_3376,2,0,Hirat,active,0
+lon66_1864lat36_9122,2,0,Jawzjan,active,0
+lon65_376lat35_9858,2,0,Jawzjan,active,0
+lon65_616lat36_8254,2,0,Jawzjan,active,0
+lon65_754lat36_6735,2,0,Jawzjan,active,0
+lon69_1604lat34_8475,1,0,Kabul,active,0
+lon65_1865lat32_0961,8,0,Kandahar,active,0
+lon65_5725lat31_6127,8,0,Kandahar,active,0
+lon65_6923lat32_031,8,0,Kandahar,active,0
+lon69_9992lat33_4904,1,0,Khost,active,0
+lon70_8724lat34_6551,4,0,Kunarha,active,0
+lon70_3342lat34_7805,1,0,Laghman,active,0
+lon70_3678lat34_8331,2,0,Laghman,active,0
+lon70_2031lat34_684,4,0,Laghman,active,0
+lon70_2136lat34_5071,1,0,Laghman,active,0
+lon68_8661lat33_6955,2,0,Logar,less active,0
+lon70_6402lat34_4017,1,0,Nangarhar,active,0
+lon70_6004lat34_583,1,0,Nangarhar,active,0
+lon62_796lat31_5361,6,0,Nemroz,active,0
+lon62_8622lat31_6217,6,0,Nemroz,active,0
+lon62_9976lat31_6737,6,0,Nemroz,active,0
+lon69_2289lat33_623,5,1,Paktya,less active,0
+lon69_23lat33_6237,5,1,Paktya,less active,0
+lon69_0358lat33_5077,5,1,Paktya,less active,0
+lon66_0408lat32_8627,2,0,Uruzgan,active,0
+lon65_3802lat32_5816,2,0,Uruzgan,active,0
+lon65_4941lat32_6723,2,0,Uruzgan,active,0
+lon64_7811lat31_6409,8,0,Kandahar,not active,0
+lon64_8951lat31_546,8,0,Kandahar,not active,0
+lon69_3316lat35_0459,8,0,Kapisa,,0
+lon69_6051lat35_006,4,0,Kapisa,active,0
+lon63_6691lat35_0506,1,0,Badghes,active,0
+lon64_281lat35_92,2,0,Faryab,less active,0
+lon64_5285lat35_8485,2,0,Faryab,active,0
+lon64_5358lat35_8487,2,0,Faryab,active,0
+lon64_4657lat31_7671,1,0,Hilmand,active,0
+lon64_2906lat32_1391,6,0,Hilmand,active,0
+lon64_3886lat32_1787,6,0,Hilmand,less active,0
+lon70_117lat34_8975,5,0,Laghman,active,0
+lon70_7449lat34_2702,1,0,Nangarhar,active,0
+lon70_3611lat34_2786,1,0,Nangarhar,active,0
+lon70_9089lat34_2412,1,0,Nangarhar,active,0
+lon70_8026lat34_1925,1,0,Nangarhar,active,0
+lon69_8014lat37_2963,2,0,Takhar,active,0
+lon63_7803lat35_731,2,0,Badghes,active,0
+lon64_0787lat31_5441,2,0,Hilmand,active,0
+lon64_2982lat31_7762,3,0,Hilmand,active,0
+lon64_359lat31_7969,3,0,Hilmand,active,0
+lon63_3293lat35_5834,1,0,Badghes,active,0
+lon64_4065lat31_7988,1,0,Hilmand,active,0
+lon64_7449lat31_8847,1,0,Hilmand,active,0
+lon69_5419lat37_338,2,0,Takhar,active,0
