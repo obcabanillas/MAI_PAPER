@@ -1,114 +1,96 @@
 # code_paper
 
-Code for the figures and regressions in the Afghanistan market-activity paper.
+All the code that produces the tables, figures and numbers in the Afghanistan periodic-markets paper
+(`document/AFG_paper_revised.docx`, final version). The code lives in this repository. The data and the
+outputs do not: they stay in the MarketActivityIndex folder on OneDrive/Box.
+
+**`EXHIBITS.md` lists every figure and table in the paper, the script or notebook cell that makes it, and the
+output file.** All paper exhibits are written to `output_paper/paper_exhibits/`, named by exhibit number.
 
 ```
 code_paper/
-  NTL_processing/            VIIRS -> market-level nighttime lights (own README)
-  build_event_study_panel.py builds the analysis panel from the NTL output + covariates
-  Results_paper.ipynb        all figures and regressions in the paper
-```
-
-The code lives in this repository. The data does not — it stays in the
-MarketActivityIndex folder on Box, which also holds the outputs:
-
-```
-MarketActivityIndex/
-  data/                      raw inputs (VIIRS rasters, market lists, ACLED, ...)
-  processed_data/            analysis-ready data - no figures, no results
-  output_paper/
-    event_study/             final regression workbook and coefficient figure
-    figures/                 CDF figures
+  EXHIBITS.md                  exhibit -> script / cell -> file, for every figure and table in the paper
+  NTL_processing/              VIIRS rasters -> nighttime lights in 10 km market buffers (own README); config.py
+  NDVI_processing/             district NDVI for the event-study panel (own README)
+  data_build/                  raw data -> derived market panel, access categories, market NDVI; two-day-market panel
+  build_event_study_panel.ipynb  the market-year panel for the event study (processed_data/event_study_panel.dta)
+  exhibits/                    Figures 5a, 8, A.1, A.2, A.4; Tables 1, 2, 3, A.1; paper_checks.py;
+                               style.py (house style) and plots.py (draws every figure but 9 and 10)
+  exhibits/event_study.py      Figures 9 and 10, the event study (replaces stata/run_event_study_ACCESS.do,
+                               kept for reference)
+  Results_paper_stats.ipynb    Figures 3 and 7; also writes processed_data/market_images.csv
+  Results_paper.ipynb          Figure 5b-c
+  ActivityLevelsCehcks..ipynb  Figures 6 and A.3 (market-day validation tests and seasonality)
+  figure4_population_coverage.py  Figure 4a and 4b (needs the detection team's Earth Engine assets)
+  archive/                     code for exhibits not in the final paper (not maintained)
 ```
 
 ## Pointing the code at the data
 
-Every path is derived from one value, `BASE`, resolved in `NTL_processing/config.py`:
+Every path comes from `BASE`, resolved in `NTL_processing/config.py`: the `MAI_BASE` environment variable,
+else the one-line file `NTL_processing/mai_base.txt` (git-ignored, one per machine), else two folders above
+`config.py`. `BASE` is the MarketActivityIndex folder:
 
-1. the `MAI_BASE` environment variable, if set;
-2. the path in `NTL_processing/mai_base.txt` — one line, git-ignored, so each
-   machine keeps its own;
-3. two levels up from `config.py`, which is only right if the code sits inside
-   the MarketActivityIndex folder.
+```
+MarketActivityIndex/
+  data/                          raw inputs (activity file, market registry, WFP validation, VIIRS, ACLED, ...)
+  processed_data/                analysis-ready data written by the code (incl. derived/ from data_build)
+  document/Repo_09042026/data/   the inputs exhibits/ reads (derived panel, NDVI, boundaries, nightlights, ...)
+  output_paper/paper_exhibits/   every figure and table in the paper (see EXHIBITS.md)
+  output_paper/                  supporting outputs: event_study/ (regression tables behind Figures 9-10),
+                                 market_day_validation/ (diagnostics behind Figure A.3), seasonality/,
+                                 exhibits/paper_checks.csv
+```
 
-If the resolved `BASE` has no `data/` folder, `config.py` raises instead of
-letting the scripts run against wrong paths. On a new machine, create
-`mai_base.txt` containing the absolute path to the MarketActivityIndex folder.
+`exhibits/` finds its inputs through `config.py` as well (see `exhibits/common.py`); `exhibits/paths.json`
+can pin individual files. Python 3.10 (the `py310` environment) with pandas, numpy, statsmodels, scipy,
+matplotlib, seaborn, geopandas, shapely, rasterio, rasterstats, pyproj, openpyxl, xlrd, pyfixest (the
+event study), earthengine-api (Figure 4), and lxml and Pillow (`exhibits/place_in_docx.py`). Stata is no longer
+needed; the do-file it ran is kept for reference.
 
 ## Order to run
 
-1. `NTL_processing/01` … `06` — see `NTL_processing/README.md`. Produces the
-   three NTL files in `processed_data/`.
-2. `python build_event_study_panel.py` — joins the periodic-market nighttime
-   lights to market activity, conflict, NDVI and population, and writes
-   `processed_data/event_study_panel.dta` (and `.csv`).
-3. Open `Results_paper.ipynb` and run all cells.
-
-Steps 1 and 2 only need rerunning if the underlying data changes. The notebook
-reads `processed_data/` and is self-contained apart from Section 3, which reads
-the monthly VIIRS rasters once to compute the Kabul reference value and then
-caches it.
-
-## What the notebook produces
-
-| Section | Output |
-|---|---|
-| 3 | Kabul reference light value, cached to `processed_data/kabul_reference_10km_bnr.csv` |
-| 4 | `output_paper/figures/cdf_nighttime_light_{2018,2025}_periodic_vs_osm.png` |
-| 5-6 | `output_paper/event_study/AFG_event_study_models_EVERLIT.xlsx` and `event_study_everlit_figure.png` |
-
-## Reading the CDF figures
-
-The horizontal axis is the median monthly **total radiance summed over the
-10 km buffer**, on a log scale. Because a sum scales with buffer area, the
-Kabul reference is computed on the same 10 km buffer; the notebook also
-computes and caches the per-pixel mean alongside it, so switching the axis to a
-mean is a one-line change in `draw_cdf`.
-
-Each curve **starts at the share of markets with any light** and accumulates
-from there across the lit markets' brightness, reaching 100% at the brightest
-market. Dark markets carry no brightness information, so they set the starting
-height and are not placed on the horizontal axis. A vertical riser carries each
-curve down to the x-axis at its leftmost value, so the lines never run into the
-y-axis.
-
-The axis starts at zero on the log scale, i.e. a buffer total of 1. The handful
-of lit markets dimmer than that are clipped to the left edge (`FLOOR` in the
-notebook), which lifts the visible starting height marginally above the
-positive-light share: 58.6% against 56.9% for periodic markets in 2018, 74.8%
-against 73.7% in 2025, 48.9% against 47.7% and 59.0% against 58.7% for OSM-only.
-Both numbers print when the cell runs. Setting `FLOOR = 0` and letting the axis
-start at the true minimum makes the curve start exactly at the positive-light
-share, at the cost of an axis that begins near −1.2 rather than 0.
-
-The dashed line is the same measure computed for a 10 km buffer on Kabul city
-centre (`config.KABUL_LON/LAT`, 69.1783 E / 34.5253 N), for the same year.
-
-## The three event-study models
-
-Year dummies (2020 omitted) interacted with three time-invariant baseline
-characteristics — once-a-week trading, distance to the nearest OSM market, log
-catchment population — with market and year fixed effects, standard errors
-clustered by district, and two time-varying controls (log district deaths per
-100,000 and growing-season NDVI deviation).
-
-| Model | Sample | Outcome |
+| Step | Command | Writes |
 |---|---|---|
-| A | all 137 markets | market activity index, each market rescaled to its own 2020 = 100 |
-| A | 52 always-lit markets | same, restricted to markets with positive BNR radiance in *every* year |
-| B | 107 ever-lit markets | log Feb-Jun median BNR radiance, for markets lit in *at least one* year |
+| 1 | `NTL_processing/01` ... `06` (see its README) | nighttime lights in `processed_data/` |
+| 2 | `NDVI_processing/00` ... `03` (see its README) | district NDVI in `processed_data/` |
+| 3 | `python data_build/build_derived.py` | `processed_data/derived/`: market panel, access categories, market NDVI; compares them with the copies `exhibits/` reads |
+| 4 | `build_event_study_panel.ipynb`; `python data_build/build_event_study_days_panel.py` | `processed_data/event_study_panel.dta`, `event_study_days_panel.dta` |
+| 5 | `Results_paper_stats.ipynb` (run all) | `processed_data/market_images.csv`; Figures 3, 7 |
+| 6 | `cd exhibits && python run_all.py` | Figures 5a, 8, A.1, A.2, A.4; Tables 1, 2, 3, A.1; data checks |
+| 7 | `Results_paper.ipynb`, `ActivityLevelsCehcks..ipynb` (run all) | Figures 5b-c, 6, A.3 |
+| 8 | (in step 6: `exhibits/event_study.py`) | Figures 9, 10; regression tables and tests in `output_paper/event_study/` |
+| 9 | `cd exhibits && python paper_checks.py` | `output_paper/exhibits/paper_checks.csv` (numbers in the text vs the code) |
 
-Model B's ever-lit sample is an unbalanced panel: a market-year in which the
-market was dark drops out as a missing outcome rather than being set to zero.
+Steps 1-4 only need rerunning when the raw data change. Step 3's comparison should report every column as
+identical; that confirms the derived files `exhibits/` reads are the ones the raw data produce.
+`Results_paper_stats.ipynb` rebuilds `market_images.csv` when `process = 1` in its data cell; set it to 0 to
+reuse the existing file.
 
-Expected output when the models run: Model A all markets n=1077, R²=0.4826;
-Model A always-lit n=416, R²=0.5579; Model B ever-lit n=600 over 106 markets,
-R²=0.8992.
+## Where each exhibit comes from
 
-## Environment
+See `EXHIBITS.md`.
 
-Built and verified on Python 3.8 with pandas, numpy, statsmodels, scipy,
-matplotlib, geopandas, rasterio, rasterstats, shapely, pyproj and openpyxl.
+## Not in this repository
 
-`geopandas` 0.13 with `fiona` 1.10 needs `import fiona.path` before the first
-`geopandas.read_file` call; `build_event_study_panel.py` already does this.
+| Item | Why |
+|---|---|
+| Market detection: the 137 market outlines, their trading days and the per-image activity readings (`forAFG_paper_activity_all.csv`, the market registry) | Produced by the PlanetScope / Sentinel-2 pipeline (von Carnap et al. 2026), run outside this project; includes the 729 OSM locations, the 25% search area and the 2,500 screened candidates |
+| Figure 1, the detection method | Adapted from von Carnap et al. (2026); not generated from data |
+| Figure 2, a market on market and non-market days | Esri World Imagery Wayback scenes |
+| Figure 4, the ring tables (population and area within each distance) | Built in Earth Engine by the detection team: around detected markets (`Afghanistan_ringsghsl*`, rebuildable with `figure4_population_coverage.py --build`) and around OSM marketplaces (`Afghanistanadm1_ringsghsl*_osm2`, whose code is not here). `figure4_population_coverage.py` reads both |
+| WFP field validation (`data/WFP_validation/market_validation_corrected.xlsx`) | Field data, compiled by hand |
+| Travel times, catchment populations, nighttime-light buffers, monthly NDVI zonal statistics | Geospatial outputs (GRUFS, WorldPop, VIIRS, MODIS) in `data/Geospatial Analysis Outputs/`; the scripts that produced them are not in this repository, except the VIIRS buffers (`NTL_processing/`) |
+| National accounts, ACLED, control-status panel, UNODC poppy areas | External data |
+
+## Conventions and known issues
+
+- Activity is `activity_area_norm2020` throughout, except the day-validation tests of Table 1 and Figure A.3
+  (`ActivityLevelsCehcks..ipynb`), which use `activity_area_norm2022`.
+- Market `lon62_5018lat34_2416` (Pashtonzarghon, Hirat) has no registry trading day. The paper uses Monday
+  (`exhibits/common.py` `SUPPLIED_DAYS`, and `FIX_MKT` in the notebooks). The imagery shows it trading on
+  Monday and Thursday; the WFP field team reported Wednesday in 2026.
+- Figures 9 and 10 show 90% confidence intervals (t with G-1 degrees of freedom, G = province clusters);
+  the notes to both figures in the paper still say 95 percent. Figure 6b also shows 90% intervals.
+- The older Python event study that was in `Results_paper.ipynb` is not used in the paper; it is in
+  `archive/Results_paper_archive.ipynb`.
